@@ -22,7 +22,7 @@
  - via **[npm](https://www.npmjs.org/)**: by running `$ npm install angular-revolution` from your console
  - or via **[Bower](http://bower.io/)**: by running `$ bower install angular-revolution` from your console
  
-**(2)** Include `angular-revolution.js` (or `angular-revolution.min.js`) in your `index.html`, after including Angular itself
+**(2)** Include `angular-revolution.js` (or `angular-revolution.min.js`) in your `index.html`, after including Angular itself. jQuery is also required: load it **before** Angular, otherwise Angular falls back to jqLite, which has no `show()` method and cannot run the jQuery-based Slider Revolution plugin — you would get `TypeError: element.show is not a function` when the directive initializes.
 
 **(3)** Add `'rev.slider'` to your main module's list of dependencies
 
@@ -33,6 +33,7 @@ When you're done, your setup should look similar to the following:
 <!doctype html>
 <html ng-app="myApp">
 <head>
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <script src="//ajax.googleapis.com/ajax/libs/angularjs/1.5.0/angular.min.js"></script>
     <script src="js/angular-revolution.min.js"></script>
     <script>
